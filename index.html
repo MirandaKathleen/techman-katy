@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Techman - PIN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="brand" aria-hidden="true">
+    <div class="box">TECH</div>
+    <div class="man">MAN</div>
+  </div>
+
+  <main class="card" role="main" aria-labelledby="lbl">
+    <h2 id="lbl" class="title">Digite seu PIN</h2>
+
+    <div class="pin-display" aria-live="polite">
+      <div class="pin-dots"></div>
+      <div id="masked" class="masked">******</div>
+    </div>
+
+    <div class="keypad" role="group" aria-label="Teclado numérico">
+      <button class="key" data-key="1">1</button>
+      <button class="key" data-key="2">2</button>
+      <button class="key" data-key="3">3</button>
+
+      <button class="key" data-key="4">4</button>
+      <button class="key" data-key="5">5</button>
+      <button class="key primary" data-key="6">6</button>
+
+      <button class="key" data-key="7">7</button>
+      <button class="key" data-key="8">8</button>
+      <button class="key" data-key="9">9</button>
+
+      <button class="key" data-key="C" aria-label="Limpar">C</button>
+      <button class="key" data-key="0">0</button>
+      <button class="key icon" data-key="back" aria-label="Apagar">⟲</button>
+    </div>
+
+    <div class="controls">
+      <button id="submitBtn" class="btn-small" aria-label="Enviar PIN">Enviar</button>
+      <button id="clearBtn" class="btn-small">Limpar</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

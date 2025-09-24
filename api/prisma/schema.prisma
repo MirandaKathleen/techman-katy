@@ -1,0 +1,51 @@
+generator client {
+provider = "prisma-client-js"
+}
+
+
+datasource db {
+provider = "mysql"
+url = env("DATABASE_URL")
+}
+
+
+model Perfil {
+id Int @id @default(autoincrement())
+nome String @db.VarChar(50)
+usuarios Usuario[]
+}
+
+
+model Usuario {
+id Int @id @default(autoincrement())
+nome String @db.VarChar(100)
+email String @unique @db.VarChar(150)
+senha String @db.VarChar(255)
+ativo Boolean @default(true)
+dataCriacao DateTime @default(now())
+perfilId Int
+perfil Perfil @relation(fields: [perfilId], references: [id])
+comentarios Comentario[]
+}
+
+
+model Equipamento {
+id Int @id @default(autoincrement())
+nome String @db.VarChar(150)
+descricao String? @db.Text
+imagemUrl String? @db.VarChar(255)
+ativo Boolean @default(true)
+dataInclusao DateTime @default(now())
+comentarios Comentario[]
+}
+
+
+model Comentario {
+id Int @id @default(autoincrement())
+equipamentoId Int
+usuarioId Int
+texto String @db.Text
+dataInclusao DateTime @default(now())
+equipamento Equipamento @relation(fields: [equipamentoId], references: [id])
+usuario Usuario @relation(fields: [usuarioId], references: [id])
+}
